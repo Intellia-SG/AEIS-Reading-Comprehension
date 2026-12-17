@@ -79,6 +79,9 @@ export default function StageA_Welcome({
               <img
                 src="./assets/images/welcome-owl-story.jpg"
                 alt="Pip the Owl reading a glowing storybook to Primary 2 children in the clouds"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 style={{
                   display: 'block',
                   width: '100%',

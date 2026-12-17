@@ -57,6 +57,8 @@ export function LessonSkillArtwork({ subtopicId, alt = 'Lesson illustration', he
         <img
           src={src}
           alt={alt}
+          loading="eager"
+          decoding="async"
           onError={() => setImgErr(true)}
           style={{
             width: '100%',
@@ -132,6 +134,8 @@ export default function StoryIllustration({ illustrationId = 'park-umbrella', al
         <img
           src={`./assets/images/${illustrationId}.jpg`}
           alt={alt}
+          loading="eager"
+          decoding="async"
           onError={() => setImgFailed(true)}
           style={{
             display: 'block',

@@ -18,6 +18,23 @@ import {
 } from './utils/storage.js';
 import { stopAudio } from './utils/audio.js';
 
+const PRELOAD_IMAGES = [
+  './assets/images/welcome-owl-story.jpg',
+  './assets/images/lesson-1.jpg',
+  './assets/images/lesson-2.jpg',
+  './assets/images/sg-merlion-icecream.jpg',
+  './assets/images/sg-zoo-snacks.jpg',
+  './assets/images/sg-jewel-muffin.jpg',
+  './assets/images/sg-supertrees-tarts.jpg',
+  './assets/images/sg-botanic-pancakes.jpg',
+  './assets/images/sg-tiongbahru-kaya.jpg',
+  './assets/images/sg-sentosa-chickenrice.jpg',
+  './assets/images/sg-eastcoast-pizza.jpg',
+  './assets/images/sg-flyer-picnic.jpg',
+  './assets/images/sg-science-clubs.jpg',
+  './assets/images/sg-river-email.jpg',
+];
+
 export default function App() {
   const [progress, setProgress] = useState(loadProgress);
   const [practiceSubId, setPracticeSubId] = useState(null);
@@ -27,6 +44,18 @@ export default function App() {
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
+
+  // Pre-warm browser cache so lesson cards and story simulations render instantaneously
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof Image === 'undefined') return;
+    const id = window.setTimeout(() => {
+      PRELOAD_IMAGES.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    }, 150);
+    return () => window.clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     const syncFromHash = () => {

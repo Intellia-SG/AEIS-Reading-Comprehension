@@ -191,6 +191,8 @@ export default function StageF_Practice({
                       <img
                         src={thumbSrc}
                         alt={s.shortTitle}
+                        loading="eager"
+                        decoding="async"
                         style={{
                           width: '100%',
                           height: '100%',
